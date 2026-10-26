@@ -20,3 +20,13 @@ napi-build = "2"
 
 [profile.release]
 lto = true
+
+# Local source keeps the exact previously pinned steamworks-rs revision and SDK.
+[patch."https://github.com/Noxime/steamworks-rs/"]
+steamworks = { path = "vendor/steamworks-rs" }
+steamworks-sys = { path = "vendor/steamworks-rs/steamworks-sys" }
+
+# Pinned napi-derive and ctor emit these cfg names into this crate.
+# Register their vocabulary without enabling flags or ignoring unknown cfgs.
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(feature, values("noop", "used_linker"))', 'cfg(debug_assert)'] }

@@ -1,0 +1,13 @@
+{
+  "repository": "https://github.com/Noxime/steamworks-rs",
+  "revision": "fbb79635b06b4feea8261e5ca3e8ea3ef42facf9",
+  "exportSha256": "adbc4bdee0386e93241e07629110bf2aef65909ce229e595d24ae957a9c1803e",
+  "patchPurpose": "Checked result registration and borrow-safe SDK retirement through the existing dispatcher. No SDK or dependency version change.",
+  "modifiedSourceFiles": [
+    "src/lib.rs"
+  ],
+  "addedSourceFiles": [
+    "src/checked_call_results.rs"
+  ],
+  "sdkFilesUnchanged": true
+}

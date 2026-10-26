@@ -1,16 +1,16 @@
 export declare function init(appId?: number | undefined | null): void
 export declare function restartAppIfNecessary(appId: number): boolean
 export declare function runCallbacks(): void
+export interface PlayerSteamId {
+  steamId64: bigint
+  steamId32: string
+  accountId: number
+}
 /** The local player's avatar as RGBA pixels, row by row from the top left. */
 export interface PlayerAvatar {
   width: number
   height: number
   rgba: Buffer
-}
-export interface PlayerSteamId {
-  steamId64: bigint
-  steamId32: string
-  accountId: number
 }
 export declare namespace achievement {
   export function activate(achievement: string): boolean
@@ -117,14 +117,42 @@ export declare namespace input {
     getHandle(): bigint
   }
 }
+export declare namespace leaderboard {
+  export interface Board {
+    handle: bigint
+    entryCount: number
+  }
+  export interface Entry {
+    steamId: bigint
+    globalRank: number
+    score: number
+    details: Array<number>
+  }
+  export interface DownloadRequest {
+    scope: "global" | "friends" | "aroundUser"
+    start: number
+    end: number
+  }
+  export interface UploadResult {
+    changed: boolean
+    score: number
+    globalRank: number
+    previousGlobalRank: number
+  }
+  export function find(name: string): Promise<Board | null>
+  export function download(handle: bigint, request: DownloadRequest): Promise<Array<Entry>>
+  export function upload(handle: bigint, score: number, details: ReadonlyArray<number>): Promise<UploadResult>
+  export function personaName(id: bigint): string | null
+  export function requestUserInformation(id: bigint): boolean
+}
 export declare namespace localplayer {
   export function getSteamId(): PlayerSteamId
   export function getName(): string
   export function getLevel(): number
-  /** @returns the player's large avatar, or null when the player has none or Steam is still loading it */
-  export function getAvatar(): PlayerAvatar | null
   /** @returns the 2 digit ISO 3166-1-alpha-2 format country code which client is running in, e.g. "US" or "UK". */
   export function getIpCountry(): string
+  /** @returns the player's large avatar, or null when the player has none or Steam is still loading it */
+  export function getAvatar(): PlayerAvatar | null
   export function setRichPresence(key: string, value?: string | undefined | null): void
 }
 export declare namespace matchmaking {

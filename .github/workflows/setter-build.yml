@@ -1,4 +1,4 @@
-# Builds this fork (steamworks.js 0.4.0 plus localplayer.getAvatar()) for
+# Builds this fork (steamworks.js 0.4.0 plus bounded avatar and leaderboard APIs) for
 # Setter: the four native binaries, one npm tarball with a build provenance
 # attestation, and on a v*-setter.* tag a GitHub release carrying that tarball.
 # Nothing is published to npm. Every action is pinned by commit SHA, and no
@@ -127,4 +127,4 @@ jobs:
               run: >-
                   gh release create "$GITHUB_REF_NAME" steamworks.js-*.tgz SHA256SUMS
                   --title "$GITHUB_REF_NAME"
-                  --notes "steamworks.js 0.4.0 (ceifa/steamworks.js fa6c6af) with localplayer.getAvatar(), built for Setter. Not published to npm. Verify the tarball with: gh attestation verify <tarball> --repo LarsCowe/steamworks.js"
+                  --notes "steamworks.js 0.4.0 (ceifa/steamworks.js fa6c6af) with localplayer.getAvatar(), leaderboards and persona APIs, built for Setter. Not published to npm. Verify the tarball with: gh attestation verify <tarball> --repo LarsCowe/steamworks.js"

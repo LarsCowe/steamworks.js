@@ -1,0 +1,2 @@
+# Preserve the pinned dependency's original bytes on every checkout.
+/vendor/steamworks-rs/** -text

@@ -11,23 +11,20 @@ extern crate lazy_static;
 
 #[napi]
 pub fn init(app_id: Option<u32>) -> Result<(), Error> {
-    if client::has_client() {
-        client::drop_client();
-    }
+    client::initialise_client(|| {
+        let steam_client = app_id
+            .map(|app_id| Client::init_app(AppId(app_id)))
+            .unwrap_or_else(Client::init)
+            .map_err(|e| match e {
+                SteamAPIInitError::FailedGeneric(msg)
+                | SteamAPIInitError::NoSteamClient(msg)
+                | SteamAPIInitError::VersionMismatch(msg) => Error::from_reason(msg),
+            })?;
 
-    let steam_client = app_id
-        .map(|app_id| Client::init_app(AppId(app_id)))
-        .unwrap_or_else(Client::init)
-        .map_err(|e| match e {
-            SteamAPIInitError::FailedGeneric(msg)
-            | SteamAPIInitError::NoSteamClient(msg)
-            | SteamAPIInitError::VersionMismatch(msg) => Error::from_reason(msg),
-        })?;
+        steam_client.user_stats().request_current_stats();
 
-    steam_client.user_stats().request_current_stats();
-
-    client::set_client(steam_client);
-    Ok(())
+        Ok(steam_client)
+    })
 }
 
 #[napi]
@@ -41,3 +38,8 @@ pub fn run_callbacks() {
 }
 
 pub mod api;
+
+#[cfg(test)]
+mod leaderboard_native_tests;
+#[cfg(test)]
+mod leaderboard_test_ffi;
